@@ -2,7 +2,7 @@
  * Poutre continue en beton arme : aciers longitudinaux, effort tranchant,
  * epure d'arret des barres et ancrages aux appuis (EN 1992-1-1:2004).
  *
- * Les resistances de section viennent de `section-uls` (diagramme
+ * Les resistances de section viennent de `beton-ec2` (diagramme
  * parabole-rectangle, §3.1.7, flexion simple sous N = 0 ; effort tranchant
  * §6.2.2 et §6.2.3 ; minimums §9.2.1.1 et §9.2.2) ; les longueurs d'ancrage,
  * de `dispositions-constructives` (§8.4). Ce module les applique aux
@@ -28,7 +28,7 @@ import {
   verifyUniaxial,
   type NormProfile,
   type Section,
-} from 'section-uls';
+} from 'beton-ec2';
 import {
   aireBarre,
   conditionsAdherence,
@@ -242,7 +242,7 @@ interface Contexte {
 
 /**
  * Section de calcul pour un sens de flexion. En moment negatif la section
- * est retournee (miroir vertical) : section-uls place toujours la
+ * est retournee (miroir vertical) : beton-ec2 place toujours la
  * compression en fibre superieure.
  */
 function sectionPour(c: Contexte, sens: 1 | -1, As: number, As2: number): Section {
@@ -281,10 +281,10 @@ function sectionPour(c: Contexte, sens: 1 | -1, As: number, As2: number): Sectio
   });
 }
 
-/** Moment resistant (kN.m, section-uls) et profondeur d'axe neutre (mm). */
+/** Moment resistant (kN.m, beton-ec2) et profondeur d'axe neutre (mm). */
 function resistance(c: Contexte, sens: 1 | -1, As: number, As2 = 0): { M_Rd: number; xu: number } {
   const r = verifyUniaxial(sectionPour(c, sens, As, As2), { N: 0, M: 0 }, c.norme);
-  if (!r.converged) throw new Error('Flexion : équilibre de la section introuvable (section-uls).');
+  if (!r.converged) throw new Error('Flexion : équilibre de la section introuvable (moteur béton commun).');
   return { M_Rd: Math.abs(r.M_Rd), xu: r.neutralAxisDepth };
 }
 

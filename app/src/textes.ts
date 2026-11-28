@@ -176,8 +176,8 @@ const MORCEAUX: Record<string, string> = {
   "L'inertie I": 'The second moment of area I',
   "L'épaisseur de table h_f doit être inférieure à h (mm).": 'The flange thickness h_f must be less than h (mm).',
   'M_cr (kN.m)': 'M<sub>cr</sub> (kN.m)',
-  'Béton armé : flexion simple (section-uls, parabole-rectangle) ; x_u/d limite par le §5.5(4), delta = 1 hors redistribution ; effort tranchant §6.2 cadres droits, z = 0,9 d ; épure décalée de a_l (§9.2.1.3) ; l_bd avec alpha = 1 et sigma_sd = f_yd (dispositions-constructives).':
-    'Reinforced concrete: simple bending (section-uls, parabola-rectangle); x_u/d limited by 5.5(4), delta = 1 without redistribution; shear force 6.2 vertical links, z = 0.9 d; diagram shifted by a_l (9.2.1.3); l_bd with alpha = 1 and sigma_sd = f_yd (dispositions-constructives).',
+  'Béton armé : flexion simple (moteur béton commun, parabole-rectangle) ; x_u/d limite par le §5.5(4), delta = 1 hors redistribution ; effort tranchant §6.2 cadres droits, z = 0,9 d ; épure décalée de a_l (§9.2.1.3) ; l_bd avec alpha = 1 et sigma_sd = f_yd (dispositions-constructives).':
+    'Reinforced concrete: simple bending (common concrete engine, parabola-rectangle); x_u/d limited by 5.5(4), delta = 1 without redistribution; shear force 6.2 vertical links, z = 0.9 d; diagram shifted by a_l (9.2.1.3); l_bd with alpha = 1 and sigma_sd = f_yd (dispositions-constructives).',
   "longueurs d'ancrage comprises": 'anchorage lengths included',
   'Poutre instable : la position des appuis et des rotules forme un mécanisme (par exemple deux rotules dans une même travée, ou une console terminée par une rotule). Ajouter un appui ou retirer une rotule.':
     'Unstable beam: the position of the supports and hinges forms a mechanism (for example two hinges in the same span, or a cantilever ending in a hinge). Add a support or remove a hinge.',
@@ -191,7 +191,7 @@ const MORCEAUX: Record<string, string> = {
   'Le coefficient des tassements gamma_T doit être un nombre positif ou nul.': 'The settlement factor gamma_T must be a positive number or zero.',
   'Aucune charge variable Q : les enveloppes se reduisent aux charges permanentes.': 'No variable load Q: the envelopes reduce to the permanent loads.',
   'La flèche limite L / n doit avoir un n strictement positif (-).': 'The deflection limit L / n must have a strictly positive n (-).',
-  'Flexion : équilibre de la section introuvable (section-uls).': 'Bending: equilibrium of the section not found (section-uls).',
+  'Flexion : équilibre de la section introuvable (moteur béton commun).': 'Bending: equilibrium of the section not found (common concrete engine).',
   'Déversement avec C1 = 1 (moment uniforme) sur la longueur entre maintiens saisie : du côté de la sécurité. ':
     'Lateral-torsional buckling with C1 = 1 (uniform moment) over the entered length between restraints: on the safe side. ',
   'Un M_cr calculé par ailleurs peut être saisi par zone.': 'An M_cr calculated elsewhere can be entered per zone.',
@@ -202,6 +202,7 @@ const MORCEAUX: Record<string, string> = {
   'aciers comprimés ajoutés (limite du': 'compression bars added (limit of',
   'hors redistribution': 'without redistribution',
   'aciers tendus seuls, diagramme parabole-rectangle': 'tension bars only, parabola-rectangle diagram',
+  '(moteur béton commun)': '(common concrete engine)',
   'barres prolongées de l': 'bars extended by l',
   'mm en bas et': 'mm at the bottom and',
   'mm en haut au-delà du point où elles ne sont plus nécessaires': 'mm at the top beyond the point where they are no longer needed',

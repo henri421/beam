@@ -106,7 +106,7 @@ export const HYPOTHESES = [
   'Méthode des déplacements ; solution exacte entre nœuds pour des charges au plus linéaires.',
   "Enveloppes exactes par superposition : G sur toute la poutre avec un seul coefficient ; Q placée zone par zone là où elle est défavorable ; tassements pris ou non.",
   "Une seule action variable Q ; appuis bilatéraux, un soulèvement est signalé et rendu tel quel.",
-  "Béton armé : flexion simple (section-uls, parabole-rectangle) ; x_u/d limite par le §5.5(4), delta = 1 hors redistribution ; effort tranchant §6.2 cadres droits, z = 0,9 d ; épure décalée de a_l (§9.2.1.3) ; l_bd avec alpha = 1 et sigma_sd = f_yd (dispositions-constructives).",
+  "Béton armé : flexion simple (moteur béton commun, parabole-rectangle) ; x_u/d limite par le §5.5(4), delta = 1 hors redistribution ; effort tranchant §6.2 cadres droits, z = 0,9 d ; épure décalée de a_l (§9.2.1.3) ; l_bd avec alpha = 1 et sigma_sd = f_yd (dispositions-constructives).",
   "Signes : charges vers le bas positives ; M positif fibre inférieure tendue ; V = dM/dx ; flèche positive vers le bas ; moments appliqués et de réaction positifs dans le sens trigonométrique.",
   "Les données d'entrée sont celles du modèle enregistré.",
   "Acier (si retenu) : EN 1993-1-1 par sections-ec3 ; par zone, M_Ed et V_Ed maximaux pris ensemble ; déversement avec C1 = 1 ou M_cr saisi ; flèche de l'enveloppe caractéristique comparée à L / n ; EI du profil, E = 210 000 MPa.",

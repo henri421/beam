@@ -282,7 +282,7 @@ export function tableauBAFlexion(ba: ResultatBA, aciers: AciersChoisis): string 
   return (
     `<h3>Flexion, aciers inférieurs (moment positif)</h3><div class="defilement"><table class="tableau">${tete}<tbody>${zones}</tbody></table></div>` +
     `<h3>Flexion, aciers supérieurs sur appui (moment négatif)</h3><div class="defilement"><table class="tableau">${tete}<tbody>${appuis}</tbody></table></div>` +
-    `<p class="note">d<sub>inf</sub> = ${nombreAffiche(ba.d_inf, 0)} mm, d<sub>sup</sub> = ${nombreAffiche(ba.d_sup, 0)} mm. Au-delà de la limite de x<sub>u</sub>/d, aciers comprimés ajoutés (limite du §5.5(4), &delta; = 1 hors redistribution). M<sub>Rd</sub> : aciers tendus seuls, diagramme parabole-rectangle (section-uls).</p>`
+    `<p class="note">d<sub>inf</sub> = ${nombreAffiche(ba.d_inf, 0)} mm, d<sub>sup</sub> = ${nombreAffiche(ba.d_sup, 0)} mm. Au-delà de la limite de x<sub>u</sub>/d, aciers comprimés ajoutés (limite du §5.5(4), &delta; = 1 hors redistribution). M<sub>Rd</sub> : aciers tendus seuls, diagramme parabole-rectangle (moteur béton commun).</p>`
   );
 }
 
