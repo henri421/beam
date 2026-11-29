@@ -118,7 +118,7 @@ describe('noteDuCalcul — rangement par section', () => {
     expect(v!.clause ?? '').toMatch(/6\.2\.3/);
     expect(v!.clause ?? '').toMatch(/6\.8/);
     expect(v!.formule).toMatch(/A_sw/);
-    expect(v!.formule).toMatch(/cot theta/);
+    expect(v!.formule).toMatch(/cot θ/);
     expect(v!.substituee).toMatch(/\d/);
     expect(v!.resultat).toMatch(/kN$/);
     // Le resultat est le V_Rd,s du noyau, a l'arrondi pres.

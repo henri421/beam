@@ -15,6 +15,7 @@ import {
   avertissementAnnexeLu,
   libelleAnnexe,
   traduireSource,
+  versElementsNote,
 } from 'aedificium-ui';
 import type { ProfilPoutre } from '../../src/index';
 import {
@@ -279,18 +280,18 @@ export function noteDuCalcul(
     }),
   ];
 
-  // Une etape (6.8) par jeu de valeurs distinct : des cadres identiques donnent
-  // la meme ligne partout, la repeter n'apprend rien. La clause dit ou elle vaut.
+  // Etapes (6.8) et (6.9) du moteur beton commun, une fois par jeu de valeurs distinct : des
+  // cadres identiques donnent les memes lignes partout, les repeter n'apprend rien. La clause
+  // dit ou elles valent.
   const etapes: ElementNote[] = [];
   if (c.ba !== null) {
-    const parValeurs = new Map<string, { substituee: string; resultat: string; lieux: string[] }>();
+    const parValeurs = new Map<string, { lignes: Extract<ElementNote, { type: 'etape' }>[]; lieux: string[] }>();
     let total = 0;
     for (const zone of c.ba.resultat.zones) {
       for (const t of zone.tranchant) {
-        const substituee = `${nombreAffiche(t.Asw_s_prov)} · ${nombreAffiche(t.z, 1)} · ${nombreAffiche(t.f_ywd, 1)} · ${nombreAffiche(c.ba.donnees.cotTheta)} / 1000`;
-        const resultat = `${nombreAffiche(t.V_Rd_s, 1)} kN`;
-        const cle = `${substituee}|${resultat}`;
-        const deja = parValeurs.get(cle) ?? { substituee, resultat, lieux: [] };
+        const lignes = versElementsNote(t.chemin).flatMap((e) => (e.type === 'etape' ? [e] : []));
+        const cle = lignes.map((l) => `${l.substituee}|${l.resultat}`).join('#');
+        const deja = parValeurs.get(cle) ?? { lignes, lieux: [] };
         deja.lieux.push(`${zone.zone.nom}, x = ${cote(t.x)} m`);
         parValeurs.set(cle, deja);
         total++;
@@ -298,7 +299,10 @@ export function noteDuCalcul(
     }
     for (const v of parValeurs.values()) {
       const ou = v.lieux.length === total ? 'toutes les extrémités de zone' : v.lieux.join(' ; ');
-      etapes.push({ type: 'etape', formule: 'V_Rd,s = A_sw / s · z · f_ywd · cot theta', substituee: v.substituee, resultat: v.resultat, clause: `§6.2.3 (6.8) — ${ou}` });
+      for (const l of v.lignes) {
+        const clause = !l.clause ? '§6.2.3' : l.clause.startsWith('(') ? `§6.2.3 ${l.clause}` : `§${l.clause}`;
+        etapes.push({ ...l, clause: `${clause} — ${ou}` });
+      }
     }
   }
 

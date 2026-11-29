@@ -17,6 +17,7 @@
  */
 
 import {
+  cheminTranchantAvecCadres,
   createConcrete,
   createSteel,
   minimumLongitudinalArea,
@@ -28,6 +29,7 @@ import {
   verifyUniaxial,
   type NormProfile,
   type Section,
+  type VerificationMoteur,
 } from 'beton-ec2';
 import {
   aireBarre,
@@ -139,6 +141,8 @@ export interface Tranchant {
   z: number;
   f_ywd: number;
   s_max: number;
+  /** Chemin de calcul de (6.8) et (6.9) sous V_Ed,red, rendu par le moteur béton commun (note, Excel). */
+  chemin: VerificationMoteur;
 }
 
 export interface Arret {
@@ -603,6 +607,7 @@ export function calculerBetonArme(
       });
       const sansCadres = shearWithoutLinks(rect, 0, norme, { sensDuMoment: sensM });
       const avec = shearWithLinks(rect, { Asw, s: d.cadres.s, fywk: d.fyk }, norme, { cotTheta: d.cotTheta, sensDuMoment: sensM });
+      const chemin = cheminTranchantAvecCadres(rect, { Asw, s: d.cadres.s, fywk: d.fyk }, { V_Ed: Vred }, norme, { cotTheta: d.cotTheta, sensDuMoment: sensM });
       const z = 0.9 * dd;
       const Asw_s_min = minimumWebRatio(d.fck, d.fyk) * d.section.b_w;
       const Asw_s_req = Math.max((Vred * N_PAR_KN) / (z * fywd * d.cotTheta), Asw_s_min);
@@ -619,6 +624,7 @@ export function calculerBetonArme(
         z,
         f_ywd: fywd,
         s_max: profil.s_l_max.valeur * dd,
+        chemin,
       });
       if (Vax > avec.VRdmax) avertissements.push(`${zb.zone.nom}, x = ${nombreAffiche(x)} m : V_Ed = ${nombreAffiche(Vax, 1)} kN depasse V_Rd,max = ${nombreAffiche(avec.VRdmax, 1)} kN ; les bielles cèdent, agrandir la section.`);
     }
