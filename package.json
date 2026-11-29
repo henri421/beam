@@ -14,7 +14,7 @@
   "devDependencies": {
     "@types/jsdom": "^30.0.0",
     "@types/node": "^22.20.1",
-    "aedificium-ui": "github:henri421/aedificium-ui#v1.23.0",
+    "aedificium-ui": "github:henri421/aedificium-ui#v1.23.1",
     "dispositions-constructives": "github:henri421/dispositions-constructives#v0.2.0",
     "jsdom": "^30.0.1",
     "beton-ec2": "github:henri421/beton-ec2#v0.5.1",

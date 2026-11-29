@@ -71,6 +71,7 @@ import {
   noteDuCalcul,
   type Calcul,
 } from './sorties';
+import { classeurDuCalcul, fichierExcel, TYPE_XLSX } from './excel';
 import { tr, trBlocs, trHtml, trNote } from './textes';
 
 definirLangue(langueDuDocument(document));
@@ -537,6 +538,9 @@ document.addEventListener('click', (evenement) => {
   if (action === 'exporter-dessin') {
     const d = dessins(c).find((x) => x.nom === selecteurDessin.value);
     if (d !== undefined) telecharger(`poutre-${d.nom}.svg`, svgAutonome(trHtml(d.svg), STYLES_TRACE), 'image/svg+xml;charset=utf-8');
+  } else if (action === 'exporter-excel') {
+    const f = fichierExcel(classeurDuCalcul(c, { titre: exige<HTMLElement>('header h1').textContent ?? 'poutres-continues', projet: champProjet.value, element: champElement.value, date: new Date().toISOString().slice(0, 10) }));
+    telecharger(f.nom, f.octets, TYPE_XLSX);
   } else if (action === 'exporter-resultats') {
     telecharger('poutre-resultats.csv', resultatsEnCsv(blocsEnTexte(trBlocs([...blocsDEntree(c), ...blocsDeSortie(c)]))), 'text/csv;charset=utf-8');
   } else if (action === 'exporter-valeurs') {

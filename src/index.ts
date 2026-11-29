@@ -24,3 +24,4 @@ export * from './norms/profil';
 export * from './beton-arme';
 export * from './acier';
 export * from './reactions-par-action';
+export * from './formules';
