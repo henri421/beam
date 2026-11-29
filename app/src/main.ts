@@ -10,6 +10,7 @@
 
 import { avertissementAnnexeLu, brancherFeuilles, lireAnnexe, type BarreFeuilles, type Json } from 'aedificium-ui';
 import { coefsDeLAnnexe, type CleProfil } from './annexe';
+import { sortiesDuCalcul } from './liens';
 import { blocsEnTexte, definirLangue, langueDuDocument, csv, notationHtml, notationTexte, nombreAffiche, noteDeCalculHtml, telechargerNotePdf, ouvrirOuTelecharger, resultatsEnCsv, svgAutonome, telecharger } from 'aedificium-ui';
 import {
   libelleDisposition,
@@ -568,6 +569,8 @@ barre = brancherFeuilles({
   conteneur: exige<HTMLElement>('[data-role="feuilles"]'),
   lire: () => JSON.parse(modeleEnJson(modele)) as Json,
   charger: (d) => chargerModele(d === null ? modeleParDefaut() : modeleDepuisJson(JSON.stringify(d))),
+  // Reactions d'appui par action, pour un poteau ou une semelle du projet (fiche V0, T8).
+  sorties: () => sortiesDuCalcul(calcul),
 });
 
 // Hors navigateur (tests), pas de service worker.
