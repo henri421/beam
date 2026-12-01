@@ -17,13 +17,14 @@
  */
 
 import {
+  armatureRequise,
   cheminTranchantAvecCadres,
   createConcrete,
   createSteel,
   minimumLongitudinalArea,
   minimumWebRatio,
-  polygonSection,
   rectangularSection,
+  sectionRectOuTe,
   shearWithLinks,
   shearWithoutLinks,
   verifyUniaxial,
@@ -116,6 +117,9 @@ export interface Flexion {
   xu_d_req: number;
   As_min: number;
   As_max: number;
+  /** Vrai si aucune aire (tendue jusqu'a 5 A_max, comprimee jusqu'a A_max) ne reprend M_Ed : As_req et
+   * As2_req sont alors les bornes de recherche, et un avertissement le dit. */
+  horsDomaine: boolean;
   /** Aciers tendus en place (mm2), moment resistant (kN.m), x_u/d ; null sans aciers choisis. */
   As_prov: number | null;
   M_Rd: number | null;
@@ -253,36 +257,8 @@ function sectionPour(c: Contexte, sens: 1 | -1, As: number, As2: number): Sectio
   const { b_w, h, b_eff, h_f, forme } = c.d.section;
   const aT = sens === 1 ? c.d.a_inf : c.d.a_sup;
   const aC = sens === 1 ? c.d.a_sup : c.d.a_inf;
-  const barres = [
-    { depth: h - aT, area: As },
-    { depth: aC, area: As2 },
-  ].filter((b) => b.area > 0);
-  if (forme === 'rectangle') {
-    return rectangularSection({
-      width: b_w,
-      height: h,
-      concrete: c.beton,
-      rebars: barres.map((b) => ({ depthFromTop: b.depth, area: b.area, steel: c.acier })),
-    });
-  }
-  // Table en haut ; en moment negatif, le miroir la met en bas.
-  const z = (v: number): number => (sens === 1 ? v : h - v);
-  const contour = [
-    [-b_eff / 2, 0],
-    [b_eff / 2, 0],
-    [b_eff / 2, h_f],
-    [b_w / 2, h_f],
-    [b_w / 2, h],
-    [-b_w / 2, h],
-    [-b_w / 2, h_f],
-    [-b_eff / 2, h_f],
-  ].map(([y, zz]) => ({ y, z: z(zz) }));
-  const sommets = sens === 1 ? contour : contour.reverse();
-  return polygonSection({
-    vertices: sommets,
-    concrete: c.beton,
-    rebars: barres.map((b) => ({ y: 0, z: b.depth, area: b.area, steel: c.acier })),
-  });
+  const geometrie = forme === 'rectangle' ? { b_w, h } : { b_w, h, b_eff, h_f };
+  return sectionRectOuTe(geometrie, [{ profondeur: h - aT, aire: As }, { profondeur: aC, aire: As2 }], sens, c.beton, c.acier);
 }
 
 /** Moment resistant (kN.m, beton-ec2) et profondeur d'axe neutre (mm). */
@@ -290,17 +266,6 @@ function resistance(c: Contexte, sens: 1 | -1, As: number, As2 = 0): { M_Rd: num
   const r = verifyUniaxial(sectionPour(c, sens, As, As2), { N: 0, M: 0 }, c.norme);
   if (!r.converged) throw new Error('Flexion : équilibre de la section introuvable (moteur béton commun).');
   return { M_Rd: Math.abs(r.M_Rd), xu: r.neutralAxisDepth };
-}
-
-function bissection(f: (a: number) => number, lo: number, hi: number, n = 50): number {
-  let a = lo;
-  let b = hi;
-  for (let i = 0; i < n; i++) {
-    const m = (a + b) / 2;
-    if (f(m) < 0) a = m;
-    else b = m;
-  }
-  return (a + b) / 2;
 }
 
 function aireBeton(s: SectionBA): number {
@@ -326,24 +291,13 @@ function flexion(c: Contexte, M_Ed: number, sens: 1 | -1, delta: number, As_prov
   const xlim = limiteXuD(c.profil, c.d.fck, c.beton.epsCu2, delta);
   const Ac = aireBeton(c.d.section);
   const Amax = 0.04 * Ac;
-  const tres = 1e-3;
-  const xu = (A: number): number => resistance(c, sens, A).xu / d;
-  // Aire tendue qui place l'axe neutre a la limite.
-  const A_lim = xu(Amax * 5) <= xlim ? Amax * 5 : bissection((A) => xu(A) - xlim, tres, Amax * 5);
-  const M_lim = resistance(c, sens, A_lim).M_Rd;
-  let As_req: number;
-  let As2_req = 0;
-  if (M_Ed <= 0) As_req = 0;
-  else if (M_Ed <= M_lim) {
-    As_req = bissection((A) => resistance(c, sens, A).M_Rd - M_Ed, tres, A_lim);
-  } else {
-    // Aciers comprimes : pour chaque A2, l'aire tendue qui garde x_u = x_lim d.
-    const tendu = (A2: number): number =>
-      bissection((A) => resistance(c, sens, A, A2).xu / d - xlim, tres, Amax * 10, 40);
-    As2_req = bissection((A2) => resistance(c, sens, tendu(A2), A2).M_Rd - M_Ed, 0, Amax * 5, 40);
-    As_req = tendu(As2_req);
-  }
-  const xu_d_req = As_req > 0 ? resistance(c, sens, As_req, As2_req).xu / d : 0;
+  const req = armatureRequise((A, A2) => sectionPour(c, sens, A, A2), M_Ed, c.norme, { Amax: 5 * Amax, d, xuLimite: xlim });
+  // Hors domaine : aucune aire ne donne M_Ed ; on rend les bornes de recherche (valeurs finies pour
+  // l'affichage, l'epure et le classeur) et l'appelant avertit.
+  const horsDomaine = req.statut === 'hors-domaine';
+  const As_req = horsDomaine ? 5 * Amax : req.statut === 'sans-acier' ? 0 : req.As;
+  const As2_req = horsDomaine ? Amax : req.As2;
+  const xu_d_req = horsDomaine ? xlim : req.xu_d ?? 0;
   const bt = sens === 1 || c.d.section.forme === 'rectangle' ? c.d.section.b_w : c.d.section.b_eff;
   const rect = rectangularSection({ width: bt, height: h, concrete: c.beton, rebars: [{ depthFromTop: d, area: 1, steel: c.acier }] });
   const As_min = minimumLongitudinalArea(rect, 'beam', { d, steel: c.acier });
@@ -354,7 +308,7 @@ function flexion(c: Contexte, M_Ed: number, sens: 1 | -1, delta: number, As_prov
     M_Rd = r.M_Rd;
     xu_d_prov = r.xu / d;
   }
-  return { M_Ed, sens, d, xu_d_limite: xlim, As_req, As2_req, xu_d_req, As_min, As_max: Amax, As_prov, M_Rd, xu_d_prov };
+  return { M_Ed, sens, d, xu_d_limite: xlim, As_req, As2_req, xu_d_req, As_min, As_max: Amax, horsDomaine, As_prov, M_Rd, xu_d_prov };
 }
 
 /** M_Rd (kN.m) d'une aire tendue seule ; 0 sans acier. */
@@ -486,6 +440,7 @@ export function calculerBetonArme(
     const Ar = aireLit(choix.renforts);
     const Mmax = elu.travees[j].M_max.valeur;
     const fl = Mmax > 1e-9 ? flexion(c, Mmax, 1, 1, Af + Ar > 0 ? Af + Ar : null) : null;
+    if (fl?.horsDomaine) avertissements.push(`${z.nom} : M_Ed = ${nombreAffiche(Mmax, 1)} kN.m dépasse la résistance atteignable de la section (aciers tendus jusqu'à ${nombreAffiche(fl.As_req, 0)} mm2) : section insuffisante.`);
     const MRd_f = mrd(c, 1, Af);
     const besoin = etendue(epure, (p) => p.Mdec_max - MRd_f, z.x0, z.x1);
     let renforts: Arret | null = null;
@@ -508,6 +463,7 @@ export function calculerBetonArme(
     const chap = aireLit(aciers.appuis[i].chapeaux);
     const Asup = montage + chap;
     const fl = Mmin < -1e-9 ? flexion(c, -Mmin, -1, deltas[i] ?? 1, Asup > 0 ? Asup : null) : null;
+    if (fl?.horsDomaine) avertissements.push(`Appui A${i + 1} : M_Ed = ${nombreAffiche(-Mmin, 1)} kN.m dépasse la résistance atteignable de la section (aciers tendus jusqu'à ${nombreAffiche(fl.As_req, 0)} mm2) : section insuffisante.`);
     const besoin = etendue(epure, (p) => -p.Mdec_min - MRd_montage, 0, cas.poutre.longueur, a.x);
     let chapeaux: Arret | null = null;
     if (besoin !== null) {
