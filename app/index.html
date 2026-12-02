@@ -49,9 +49,9 @@
 
           <fieldset>
             <legend>Poutre</legend>
-            <label><span>Longueur totale L (m)</span><input type="text" inputmode="decimal" data-champ="longueur" /></label>
-            <label><span>Module E (MPa)</span><input type="text" inputmode="decimal" data-champ="E" /></label>
-            <label><span>Inertie I (cm<sup>4</sup>)</span><input type="text" inputmode="decimal" data-champ="I" /></label>
+            <label><span data-aide="longueur">Longueur totale L (m)</span><input type="text" inputmode="decimal" data-champ="longueur" /></label>
+            <label><span data-aide="E">Module E (MPa)</span><input type="text" inputmode="decimal" data-champ="E" /></label>
+            <label><span data-aide="I">Inertie I (cm<sup>4</sup>)</span><input type="text" inputmode="decimal" data-champ="I" /></label>
             <p class="note" data-role="rigidite"></p>
           </fieldset>
 
@@ -89,16 +89,16 @@
 
           <fieldset>
             <legend>Combinaisons &middot; EN 1990</legend>
-            <label><span>ELU fondamental</span>
+            <label><span data-aide="comb.formule">ELU fondamental</span>
               <select data-champ="comb.formule">
                 <option value="6.10">(6.10)</option>
                 <option value="6.10ab">(6.10a) et (6.10b)</option>
               </select>
             </label>
-            <label><span>&psi;<sub>0</sub> de Q</span><input type="text" inputmode="decimal" data-champ="comb.psi0" /></label>
-            <label><span>&psi;<sub>1</sub> de Q</span><input type="text" inputmode="decimal" data-champ="comb.psi1" /></label>
-            <label><span>&psi;<sub>2</sub> de Q</span><input type="text" inputmode="decimal" data-champ="comb.psi2" /></label>
-            <label><span>&gamma; des tassements (ELU)</span><input type="text" inputmode="decimal" data-champ="comb.gamma_T" /></label>
+            <label><span data-aide="comb.psi0">&psi;<sub>0</sub> de Q</span><input type="text" inputmode="decimal" data-champ="comb.psi0" /></label>
+            <label><span data-aide="comb.psi1">&psi;<sub>1</sub> de Q</span><input type="text" inputmode="decimal" data-champ="comb.psi1" /></label>
+            <label><span data-aide="comb.psi2">&psi;<sub>2</sub> de Q</span><input type="text" inputmode="decimal" data-champ="comb.psi2" /></label>
+            <label><span data-aide="comb.gamma_T">&gamma; des tassements (ELU)</span><input type="text" inputmode="decimal" data-champ="comb.gamma_T" /></label>
             <p class="note">
               G : &gamma;<sub>G</sub> = 1,35 ou 1 sur toute la poutre ; Q : &gamma;<sub>Q</sub> = 1,5, placée
               travée par travée là où elle est défavorable. Les &psi; dépendent de la catégorie d'usage (EN 1990
@@ -108,29 +108,29 @@
 
           <fieldset>
             <legend>Annexe nationale et coefficients</legend>
-            <label><span>Annexe nationale</span>
+            <label><span data-aide="comb.annexe">Annexe nationale</span>
               <select data-champ="comb.annexe">
                 <option value="recommande">Valeurs recommandées</option>
                 <option value="lu">Luxembourg (AN-LU:2020, à vérifier)</option>
               </select>
             </label>
             <p class="avertissement" data-role="bandeau-annexe" hidden></p>
-            <label><span>&gamma;<sub>G,sup</sub> (EN 1990 A1.2(B))</span><input type="text" inputmode="decimal" data-champ="coef.gamma_G_sup" /></label>
-            <label><span>&gamma;<sub>G,inf</sub> (EN 1990 A1.2(B))</span><input type="text" inputmode="decimal" data-champ="coef.gamma_G_inf" /></label>
-            <label><span>&gamma;<sub>Q</sub> (EN 1990 A1.2(B))</span><input type="text" inputmode="decimal" data-champ="coef.gamma_Q" /></label>
-            <label><span>&xi; (EN 1990 (6.10b))</span><input type="text" inputmode="decimal" data-champ="coef.xi" /></label>
-            <label><span>&gamma;<sub>C</sub> (2.1N)</span><input type="text" inputmode="decimal" data-champ="coef.gamma_C" /></label>
-            <label><span>&gamma;<sub>S</sub> (2.1N)</span><input type="text" inputmode="decimal" data-champ="coef.gamma_S" /></label>
-            <label><span>&alpha;<sub>cc</sub> (3.1.6(1))</span><input type="text" inputmode="decimal" data-champ="coef.alpha_cc" /></label>
-            <label><span>&alpha;<sub>ct</sub> (3.1.6(2))</span><input type="text" inputmode="decimal" data-champ="coef.alpha_ct" /></label>
-            <label><span>k<sub>1</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k1" /></label>
-            <label><span>facteur de k<sub>2</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.facteur_k2" /></label>
-            <label><span>k<sub>3</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k3" /></label>
-            <label><span>facteur de k<sub>4</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.facteur_k4" /></label>
-            <label><span>k<sub>5</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k5" /></label>
-            <label><span>k<sub>6</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k6" /></label>
-            <label><span>&beta;<sub>1</sub> (9.2.1.2(1))</span><input type="text" inputmode="decimal" data-champ="coef.beta_1" /></label>
-            <label><span>s<sub>l,max</sub> / d (9.2.2(6))</span><input type="text" inputmode="decimal" data-champ="coef.s_l_max" /></label>
+            <label><span data-aide="coef.gamma_G_sup">&gamma;<sub>G,sup</sub> (EN 1990 A1.2(B))</span><input type="text" inputmode="decimal" data-champ="coef.gamma_G_sup" /></label>
+            <label><span data-aide="coef.gamma_G_inf">&gamma;<sub>G,inf</sub> (EN 1990 A1.2(B))</span><input type="text" inputmode="decimal" data-champ="coef.gamma_G_inf" /></label>
+            <label><span data-aide="coef.gamma_Q">&gamma;<sub>Q</sub> (EN 1990 A1.2(B))</span><input type="text" inputmode="decimal" data-champ="coef.gamma_Q" /></label>
+            <label><span data-aide="coef.xi">&xi; (EN 1990 (6.10b))</span><input type="text" inputmode="decimal" data-champ="coef.xi" /></label>
+            <label><span data-aide="coef.gamma_C">&gamma;<sub>C</sub> (2.1N)</span><input type="text" inputmode="decimal" data-champ="coef.gamma_C" /></label>
+            <label><span data-aide="coef.gamma_S">&gamma;<sub>S</sub> (2.1N)</span><input type="text" inputmode="decimal" data-champ="coef.gamma_S" /></label>
+            <label><span data-aide="coef.alpha_cc">&alpha;<sub>cc</sub> (3.1.6(1))</span><input type="text" inputmode="decimal" data-champ="coef.alpha_cc" /></label>
+            <label><span data-aide="coef.alpha_ct">&alpha;<sub>ct</sub> (3.1.6(2))</span><input type="text" inputmode="decimal" data-champ="coef.alpha_ct" /></label>
+            <label><span data-aide="coef.k1">k<sub>1</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k1" /></label>
+            <label><span data-aide="coef.facteur_k2">facteur de k<sub>2</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.facteur_k2" /></label>
+            <label><span data-aide="coef.k3">k<sub>3</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k3" /></label>
+            <label><span data-aide="coef.facteur_k4">facteur de k<sub>4</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.facteur_k4" /></label>
+            <label><span data-aide="coef.k5">k<sub>5</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k5" /></label>
+            <label><span data-aide="coef.k6">k<sub>6</sub> (5.5(4))</span><input type="text" inputmode="decimal" data-champ="coef.k6" /></label>
+            <label><span data-aide="coef.beta_1">&beta;<sub>1</sub> (9.2.1.2(1))</span><input type="text" inputmode="decimal" data-champ="coef.beta_1" /></label>
+            <label><span data-aide="coef.s_l_max">s<sub>l,max</sub> / d (9.2.2(6))</span><input type="text" inputmode="decimal" data-champ="coef.s_l_max" /></label>
             <p class="note">
               Préremplis par l’annexe choisie ; une valeur changée est marquée imposée dans la note.
             </p>
@@ -138,38 +138,38 @@
 
           <fieldset>
             <legend>Béton armé &middot; EN 1992-1-1</legend>
-            <label class="case"><input type="checkbox" data-champ="ba.actif" /><span>dimensionner en béton armé</span></label>
+            <label class="case"><input type="checkbox" data-champ="ba.actif" /><span data-aide="ba.actif">dimensionner en béton armé</span></label>
             <div class="groupe" data-groupe="ba">
-              <label><span>Section</span>
+              <label><span data-aide="ba.forme">Section</span>
                 <select data-champ="ba.forme">
                   <option value="rectangle">rectangulaire</option>
                   <option value="te">en T</option>
                 </select>
               </label>
-              <label><span>b<sub>w</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="ba.b_w" /></label>
-              <label><span>h (mm)</span><input type="text" inputmode="decimal" data-champ="ba.h" /></label>
+              <label><span data-aide="ba.b_w">b<sub>w</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="ba.b_w" /></label>
+              <label><span data-aide="ba.h">h (mm)</span><input type="text" inputmode="decimal" data-champ="ba.h" /></label>
               <div class="groupe" data-groupe="te">
-                <label><span>b<sub>eff</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="ba.b_eff" /></label>
-                <label><span>h<sub>f</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="ba.h_f" /></label>
+                <label><span data-aide="ba.b_eff">b<sub>eff</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="ba.b_eff" /></label>
+                <label><span data-aide="ba.h_f">h<sub>f</sub> (mm)</span><input type="text" inputmode="decimal" data-champ="ba.h_f" /></label>
               </div>
-              <label><span>f<sub>ck</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="ba.fck" /></label>
-              <label><span>f<sub>yk</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="ba.fyk" /></label>
-              <label><span>Classe de ductilité</span>
+              <label><span data-aide="ba.fck">f<sub>ck</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="ba.fck" /></label>
+              <label><span data-aide="ba.fyk">f<sub>yk</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="ba.fyk" /></label>
+              <label><span data-aide="ba.classe">Classe de ductilité</span>
                 <select data-champ="ba.classe">
                   <option value="A">A</option>
                   <option value="B">B</option>
                   <option value="C">C</option>
                 </select>
               </label>
-              <label><span>a<sub>inf</sub>, fibre &rarr; axe aciers bas (mm)</span><input type="text" inputmode="decimal" data-champ="ba.a_inf" /></label>
-              <label><span>a<sub>sup</sub>, fibre &rarr; axe aciers hauts (mm)</span><input type="text" inputmode="decimal" data-champ="ba.a_sup" /></label>
-              <label><span>cot &theta; (1 à 2,5)</span><input type="text" inputmode="decimal" data-champ="ba.cotTheta" /></label>
-              <label><span>Cadres : &Oslash; (mm)</span><input type="text" inputmode="decimal" data-champ="ba.cadre_phi" /></label>
-              <label><span>Cadres : nombre de brins</span><input type="text" inputmode="decimal" data-champ="ba.cadre_brins" /></label>
-              <label><span>Cadres : espacement s (mm)</span><input type="text" inputmode="decimal" data-champ="ba.cadre_s" /></label>
-              <label><span>Largeur des appuis (mm)</span><input type="text" inputmode="decimal" data-champ="ba.largeurAppui" /></label>
-              <label class="case"><input type="checkbox" data-champ="ba.monolithique" /><span>appuis d'extrémité monolithiques (§9.2.1.2)</span></label>
-              <label><span>Aciers hauts filants (montage)</span><input type="text" data-champ="ba.montage" placeholder="2HA12" /></label>
+              <label><span data-aide="ba.a_inf">a<sub>inf</sub>, fibre &rarr; axe aciers bas (mm)</span><input type="text" inputmode="decimal" data-champ="ba.a_inf" /></label>
+              <label><span data-aide="ba.a_sup">a<sub>sup</sub>, fibre &rarr; axe aciers hauts (mm)</span><input type="text" inputmode="decimal" data-champ="ba.a_sup" /></label>
+              <label><span data-aide="ba.cotTheta">cot &theta; (1 à 2,5)</span><input type="text" inputmode="decimal" data-champ="ba.cotTheta" /></label>
+              <label><span data-aide="ba.cadre_phi">Cadres : &Oslash; (mm)</span><input type="text" inputmode="decimal" data-champ="ba.cadre_phi" /></label>
+              <label><span data-aide="ba.cadre_brins">Cadres : nombre de brins</span><input type="text" inputmode="decimal" data-champ="ba.cadre_brins" /></label>
+              <label><span data-aide="ba.cadre_s">Cadres : espacement s (mm)</span><input type="text" inputmode="decimal" data-champ="ba.cadre_s" /></label>
+              <label><span data-aide="ba.largeurAppui">Largeur des appuis (mm)</span><input type="text" inputmode="decimal" data-champ="ba.largeurAppui" /></label>
+              <label class="case"><input type="checkbox" data-champ="ba.monolithique" /><span data-aide="ba.monolithique">appuis d'extrémité monolithiques (§9.2.1.2)</span></label>
+              <label><span data-aide="ba.montage">Aciers hauts filants (montage)</span><input type="text" data-champ="ba.montage" placeholder="2HA12" /></label>
               <p class="note">Aciers choisis : écrire 3HA16, 2x12&hellip; Vide : aucun. Le coefficient &delta; de redistribution se saisit sur chaque appui intermédiaire.</p>
               <div data-role="ferraillage"></div>
             </div>
@@ -177,10 +177,10 @@
 
           <fieldset>
             <legend>Acier &middot; EN 1993-1-1</legend>
-            <label class="case"><input type="checkbox" data-champ="acier.actif" /><span>vérifier une poutre métallique</span></label>
+            <label class="case"><input type="checkbox" data-champ="acier.actif" /><span data-aide="acier.actif">vérifier une poutre métallique</span></label>
             <div class="groupe" data-groupe="acier">
-              <label><span>Profil</span><select data-champ="acier.profil" data-role="profils"></select></label>
-              <label><span>Nuance</span>
+              <label><span data-aide="acier.profil">Profil</span><select data-champ="acier.profil" data-role="profils"></select></label>
+              <label><span data-aide="acier.nuance">Nuance</span>
                 <select data-champ="acier.nuance">
                   <option value="S235">S235</option>
                   <option value="S275">S275</option>
@@ -189,9 +189,9 @@
                   <option value="S460">S460</option>
                 </select>
               </label>
-              <label class="case"><input type="checkbox" data-champ="acier.poidsPropre" /><span>ajouter le poids propre du profil aux charges G</span></label>
-              <label class="case"><input type="checkbox" data-champ="acier.empeche" /><span>déversement empêché (maintien continu de la membrure comprimée)</span></label>
-              <label><span>Flèche limite L / n, n =</span><input type="text" inputmode="decimal" data-champ="acier.flecheLimite" /></label>
+              <label class="case"><input type="checkbox" data-champ="acier.poidsPropre" /><span data-aide="acier.poidsPropre">ajouter le poids propre du profil aux charges G</span></label>
+              <label class="case"><input type="checkbox" data-champ="acier.empeche" /><span data-aide="acier.empeche">déversement empêché (maintien continu de la membrure comprimée)</span></label>
+              <label><span data-aide="acier.flecheLimite">Flèche limite L / n, n =</span><input type="text" inputmode="decimal" data-champ="acier.flecheLimite" /></label>
               <p class="note">
                 EI est tiré du profil (E = 210 000 MPa, I<sub>y</sub>) : les champs E et I ci-dessus sont ignorés. Par zone,
                 la longueur entre maintiens latéraux (vide : longueur de la zone) et, si on l'a calculé par ailleurs,

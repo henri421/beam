@@ -76,6 +76,8 @@ import { tr, trBlocs, trHtml, trNote } from './textes';
 
 definirLangue(langueDuDocument(document));
 import './style.css';
+import { brancherAides, brancherColonnes, langueCourante } from 'aedificium-ui';
+import { aide } from './aides';
 
 /** Element attendu de la page ; son absence est une erreur de developpement. */
 function exige<T extends Element>(selecteur: string): T {
@@ -85,6 +87,10 @@ function exige<T extends Element>(selecteur: string): T {
 }
 
 const formulaire = exige<HTMLFormElement>('#formulaire');
+
+// Infobulles d'aide des champs (aedificium-ui) : survol du libelle, focus au clavier, toucher.
+// Delegation sur la racine : les listes regenerees gardent leur aide.
+brancherAides(formulaire, aide);
 const selecteurExemple = exige<HTMLSelectElement>('[data-role="exemple"]');
 const selecteurVue = exige<HTMLSelectElement>('[data-role="vue"]');
 const selecteurDisposition = exige<HTMLSelectElement>('[data-role="disposition"]');
@@ -576,6 +582,25 @@ barre = brancherFeuilles({
   // Reactions d'appui par action, pour un poteau ou une semelle du projet (fiche V0, T8).
   sorties: () => sortiesDuCalcul(calcul),
 });
+
+/**
+ * Colonnes redimensionnables (aedificium-ui) : la saisie et les resultats se partagent la largeur au
+ * gre de l'utilisateur, largeurs gardees dans ce navigateur, double-clic pour revenir
+ * aux largeurs par defaut. Seulement au-dessus de 60rem ; en dessous, la feuille de
+ * style empile les colonnes et rien n'est applique.
+ */
+const grille = document.querySelector('main');
+if (grille instanceof HTMLElement) {
+  brancherColonnes(grille, {
+    cle: 'poutres-continues',
+    minimums: [320, 400],
+    actifSi: '(min-width: 60.01rem)',
+    libelle:
+      langueCourante() === 'en'
+        ? 'Drag to resize the columns; double-click: default widths'
+        : 'Tirer pour redimensionner les colonnes ; double-clic : largeurs par défaut',
+  });
+}
 
 // Hors navigateur (tests), pas de service worker.
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
