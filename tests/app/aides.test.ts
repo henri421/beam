@@ -22,7 +22,7 @@ const EN = lire('../../app/en/index.html');
 /** HTML des libelles generes par l'app (listes, tableaux). */
 const generes = (): string =>
   [
-    'appuis/x', 'appuis/tassement', 'appuis/k_vertical', 'appuis/k_rotation', 'appuis/delta', 'rotules/x',
+    'appuis/type', 'appuis/x', 'appuis/tassement', 'appuis/k_vertical', 'appuis/k_rotation', 'appuis/delta', 'rotules/x',
     'charges/type', 'charges/cas', 'charges/x', 'charges/P', 'charges/M', 'charges/a', 'charges/b', 'charges/q', 'charges/q_a', 'charges/q_b',
     'ferraillage/filants', 'ferraillage/renforts', 'ferraillage/chapeaux', 'acier/L_LT', 'acier/Mcr',
   ]
