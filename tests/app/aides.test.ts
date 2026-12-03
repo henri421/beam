@@ -20,7 +20,14 @@ const FR = lire('../../app/index.html');
 const EN = lire('../../app/en/index.html');
 
 /** HTML des libelles generes par l'app (listes, tableaux). */
-const generes = (): string => '';
+const generes = (): string =>
+  [
+    'appuis/x', 'appuis/tassement', 'appuis/k_vertical', 'appuis/k_rotation', 'appuis/delta', 'rotules/x',
+    'charges/type', 'charges/cas', 'charges/x', 'charges/P', 'charges/M', 'charges/a', 'charges/b', 'charges/q', 'charges/q_a', 'charges/q_b',
+    'ferraillage/filants', 'ferraillage/renforts', 'ferraillage/chapeaux', 'acier/L_LT', 'acier/Mcr',
+  ]
+    .map((c) => `<span data-aide="${c}"></span>`)
+    .join('');
 
 describe('infobulles des champs', () => {
   it('les deux pages portent les memes cles, et toutes ont un texte', () => {

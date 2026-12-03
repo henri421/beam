@@ -62,6 +62,28 @@ const AIDES: Record<string, [string, string]> = {
   'acier.poidsPropre': ['Ajoute le poids du profil aux charges permanentes G, sur toute la longueur.', 'Adds the weight of the section to the permanent G loads over the whole length.'],
   'acier.empeche': ['Cochez si la membrure comprimée est maintenue en continu (dalle collaborante, solive) : le déversement est alors écarté.', 'Check if the compression flange is continuously restrained (composite slab, joist): lateral-torsional buckling is then ruled out.'],
   'acier.flecheLimite': ['Dénominateur n de la flèche admissible L / n. Valeur de départ : 300 ; souvent 250 à 500 selon l’usage.', 'Denominator n of the allowable deflection L / n. Starting value: 300; often 250 to 500 depending on use.'],
+  // --- Listes generees (form.ts) ---
+  'appuis/x': ['Abscisse de l’appui, en m, mesurée depuis l’extrémité gauche de la poutre.', 'Position of the support, in m, measured from the left end of the beam.'],
+  'appuis/tassement': ['Tassement imposé de l’appui, en mm, compté positif vers le bas. 0 si l’appui ne bouge pas.', 'Imposed settlement of the support, in mm, positive downwards. 0 if the support does not move.'],
+  'appuis/k_vertical': ['Raideur verticale du ressort, en kN/m. Plus elle est faible, plus l’appui s’enfonce sous les charges. 0 : le ressort ne retient pas la poutre.', 'Vertical stiffness of the spring, in kN/m. The smaller it is, the more the support sinks under the loads. 0: the spring does not restrain the beam.'],
+  'appuis/k_rotation': ['Raideur en rotation, en kN·m/rad, du ressort ou de l’encastrement élastique. 0 : rotation libre pour un ressort.', 'Rotational stiffness, in kN·m/rad, of the spring or elastic fixity. 0: free rotation for a spring.'],
+  'appuis/delta': ['Coefficient δ de redistribution du moment sur cet appui, à l’ELU (§5.5(4)). 1 : pas de redistribution, valeur par défaut. Une valeur inférieure à 1 réduit le moment sur l’appui, sous réserve de la règle de ductilité. Ne sert qu’avec le béton armé.', 'Moment redistribution coefficient δ on this support, at ULS (§5.5(4)). 1: no redistribution, default value. A value below 1 reduces the moment on the support, subject to the ductility rule. Only used with reinforced concrete.'],
+  'rotules/x': ['Abscisse de la rotule interne, en m, depuis l’extrémité gauche : strictement à l’intérieur de la poutre, et non confondue avec un appui qui retient la rotation.', 'Position of the internal hinge, in m, from the left end: strictly inside the beam, and not at a support that restrains rotation.'],
+  'charges/type': ['Forme de la charge. Force ponctuelle : P, vers le bas. Moment ponctuel : M. Charge répartie : q uniforme sur toute la plage. Charge triangulaire ou trapézoïdale : q<sub>a</sub> au début et q<sub>b</sub> à la fin de la plage.', 'Shape of the load. Point force: P, downwards. Point moment: M. Uniform distributed load: q over the whole range. Triangular or trapezoidal load: q<sub>a</sub> at the start and q<sub>b</sub> at the end of the range.'],
+  'charges/cas': ['Cas de charge : G, permanente (poids propre, équipements fixes) ; Q, variable (exploitation). Les combinaisons ELU et ELS en dépendent.', 'Load case: G, permanent (self-weight, fixed equipment); Q, variable (imposed use). The ULS and SLS combinations depend on it.'],
+  'charges/x': ['Abscisse du point d’application, en m, depuis l’extrémité gauche de la poutre.', 'Position of the point of application, in m, from the left end of the beam.'],
+  'charges/P': ['Valeur de la force ponctuelle, en kN, positive vers le bas.', 'Value of the point force, in kN, positive downwards.'],
+  'charges/M': ['Valeur du moment ponctuel, en kN·m, positif dans le sens trigonométrique (anti-horaire).', 'Value of the point moment, in kN.m, positive counterclockwise.'],
+  'charges/a': ['Abscisse du début de la charge répartie ou variable, en m, depuis l’extrémité gauche de la poutre.', 'Start position of the distributed or varying load, in m, from the left end of the beam.'],
+  'charges/b': ['Abscisse de la fin de la charge répartie ou variable, en m, depuis l’extrémité gauche de la poutre. Doit être plus grande que l’abscisse de début.', 'End position of the distributed or varying load, in m, from the left end of the beam. Must be larger than the start position.'],
+  'charges/q': ['Intensité uniforme de la charge répartie, en kN/m, positive vers le bas.', 'Uniform intensity of the distributed load, in kN/m, positive downwards.'],
+  'charges/q_a': ['Intensité de la charge variable au début de la plage, en kN/m, positive vers le bas. Une valeur nulle donne une charge triangulaire.', 'Intensity of the varying load at the start of the range, in kN/m, positive downwards. A zero value gives a triangular load.'],
+  'charges/q_b': ['Intensité de la charge variable à la fin de la plage, en kN/m, positive vers le bas. Une valeur nulle donne une charge triangulaire.', 'Intensity of the varying load at the end of the range, in kN/m, positive downwards. A zero value gives a triangular load.'],
+  'ferraillage/filants': ['Lit d’aciers inférieurs continus sur la zone (travée ou console), par exemple 3HA12. Ils reprennent le moment positif. Vide : aucun.', 'Continuous bottom bar layer over the zone (span or cantilever), for example 3HA12. They take the positive moment. Empty: none.'],
+  'ferraillage/renforts': ['Lit d’aciers inférieurs supplémentaires, en plus des filants, par exemple 2HA14. Il ne sert que là où le moment positif l’exige. Vide : aucun.', 'Extra bottom bar layer in addition to the continuous bars, for example 2HA14. It is needed only where the positive moment requires it. Empty: none.'],
+  'ferraillage/chapeaux': ['Aciers supérieurs locaux sur cet appui, par exemple 3HA16, pour le moment négatif. Vide : aucun chapeau à cet appui.', 'Local top bars over this support, for example 3HA16, for the negative moment. Empty: no top bars at this support.'],
+  'acier/L_LT': ['Longueur entre maintiens latéraux de la membrure comprimée, en m, pour le déversement (EN 1993-1-1 §6.3.2). Vide : toute la longueur de la zone.', 'Length between lateral restraints of the compression flange, in m, for lateral-torsional buckling (EN 1993-1-1 §6.3.2). Empty: the whole length of the zone.'],
+  'acier/Mcr': ['Moment critique élastique de déversement M<sub>cr</sub>, en kN·m, calculé par ailleurs et saisi ici. Vide : M<sub>cr</sub> donné par l’expression avec C<sub>1</sub> = 1.', 'Elastic critical moment M<sub>cr</sub> for lateral-torsional buckling, in kN.m, computed elsewhere and entered here. Empty: M<sub>cr</sub> from the expression with C<sub>1</sub> = 1.'],
 };
 
 /** Texte de l'aide d'une cle, dans la langue courante ; `undefined` si la cle n'a pas d'aide. */
@@ -72,3 +94,6 @@ export function aide(cle: string): string | undefined {
 
 /** Toutes les cles qui ont une aide. */
 export const CLES_AIDE: readonly string[] = Object.keys(AIDES);
+
+/** Attribut `data-aide` d'un libelle genere (vide si la cle n'a pas d'aide). */
+export const attributAide = (cle: string): string => (AIDES[cle] ? ` data-aide="${cle}"` : '');

@@ -8,6 +8,7 @@
 
 import { echapper, lireAnnexe, lireNombre, nombreAffiche, type AnnexeNationale } from 'aedificium-ui';
 import { CLES, coefsDeLAnnexe, profilDeCalcul, type CleProfil } from './annexe';
+import { attributAide } from './aides';
 import { familles, type Nuance } from 'sections-ec3';
 import {
   caracteristiquesProfil,
@@ -484,7 +485,7 @@ export function donneesDepuisModele(m: ModeleSaisie): LectureComplete {
 
 function champ(liste: Liste, i: number, nom: string, libelle: string, valeur: string, indication = ''): string {
   return (
-    `<label class="champ"><span>${libelle}</span>` +
+    `<label class="champ"><span${attributAide(`${liste}/${nom}`)}>${libelle}</span>` +
     `<input type="text" inputmode="decimal" data-liste="${liste}" data-index="${i}" data-champ="${nom}" ` +
     `value="${echapper(valeur)}"${indication === '' ? '' : ` placeholder="${echapper(indication)}"`} /></label>`
   );
@@ -494,7 +495,7 @@ function choix(liste: Liste, i: number, valeur: string, options: string[], libel
   const opts = options
     .map((o) => `<option value="${o}"${o === valeur ? ' selected' : ''}>${echapper(libelles[o])}</option>`)
     .join('');
-  return `<select data-liste="${liste}" data-index="${i}" data-champ="type" aria-label="type">${opts}</select>`;
+  return `<select data-liste="${liste}" data-index="${i}" data-champ="type" aria-label="type"${attributAide(`${liste}/type`)}>${opts}</select>`;
 }
 
 function enTete(liste: Liste, i: number, titre: string, select: string): string {
@@ -544,7 +545,7 @@ export function lignesCharges(m: ModeleSaisie): string {
               ? [c('a', 'de a (m)'), c('b', 'a b (m)'), c('q', 'q (kN/m, &darr;+)')]
               : [c('a', 'de a (m)'), c('b', 'a b (m)'), c('q_a', 'q<sub>a</sub> (kN/m)'), c('q_b', 'q<sub>b</sub> (kN/m)')];
       const cas =
-        `<select data-liste="charges" data-index="${i}" data-champ="cas" aria-label="cas de charge" class="choix-cas">` +
+        `<select data-liste="charges" data-index="${i}" data-champ="cas" aria-label="cas de charge" class="choix-cas"${attributAide('charges/cas')}>` +
         (['G', 'Q'] as CasDeCharge[]).map((k) => `<option value="${k}" title="${LIBELLES_CAS[k]}"${k === l.cas ? ' selected' : ''}>${k}</option>`).join('') +
         `</select>`;
       return `<div class="ligne">${enTete('charges', i, `C${i + 1}`, cas + choix('charges', i, l.type, TYPES_CHARGE, LIBELLES_CHARGE))}<div class="ligne-champs">${champs.join('')}</div></div>`;
@@ -555,7 +556,7 @@ export function lignesCharges(m: ModeleSaisie): string {
 /** Lignes des aciers choisis : une par zone (inferieurs), une par appui (chapeaux). */
 export function lignesFerraillage(m: ModeleSaisie, zones: { nom: string; x0: number; x1: number }[], xsAppuis: number[]): string {
   const texte = (liste: string, i: number, nom: string, lib: string, valeur: string): string =>
-    `<label class="champ"><span>${lib}</span><input type="text" data-liste="${liste}" data-index="${i}" data-champ="${nom}" ` +
+    `<label class="champ"><span${attributAide(`ferraillage/${nom}`)}>${lib}</span><input type="text" data-liste="${liste}" data-index="${i}" data-champ="${nom}" ` +
     `value="${echapper(valeur)}" placeholder="3HA16" /></label>`;
   const z = zones
     .map(
@@ -582,7 +583,7 @@ export function lignesFerraillage(m: ModeleSaisie, zones: { nom: string; x0: num
 /** Lignes de la poutre en acier : par zone, longueur entre maintiens et M_cr facultatif. */
 export function lignesAcier(m: ModeleSaisie, zones: { nom: string; x0: number; x1: number }[]): string {
   const champ = (j: number, nom: string, lib: string, valeur: string, indication: string): string =>
-    `<label class="champ"><span>${lib}</span><input type="text" inputmode="decimal" data-liste="acier" data-index="${j}" data-champ="${nom}" ` +
+    `<label class="champ"><span${attributAide(`acier/${nom}`)}>${lib}</span><input type="text" inputmode="decimal" data-liste="acier" data-index="${j}" data-champ="${nom}" ` +
     `value="${echapper(valeur)}" placeholder="${echapper(indication)}" /></label>`;
   return zones
     .map(
