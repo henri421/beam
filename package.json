@@ -1,8 +1,13 @@
 {
   "name": "poutres-continues",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./statique": "./src/statique.ts"
+  },
+  "types": "./src/index.ts",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
